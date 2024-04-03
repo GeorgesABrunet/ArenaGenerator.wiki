@@ -12,7 +12,7 @@ Regenerate your project's .sln (right click on the .uproject and choose Generate
 Open the .sln in Visual Studio and build it.
 
 ## Installing the precompiled plugin (Blueprint and C++ projects)
-I do not intend to release a precompiled version but check the repository's Releases for a precompiled version of the plugin for your engine version.
+I do not intend to keep an updated precompiled version at all times but check the repository's Releases for a precompiled version of the plugin for your engine version in case there is one available.
 
 # Installing on MacOS
 
