@@ -37,10 +37,10 @@ This determines what base shape should be used to determine behavior, and how pa
 ### Targets
 
 All four parameters end up being calculated using one or two of these depending on the Build Order Rules used. They are:
-- Target Inscribed Radius
-- Target Polygon Sides
-- Target Tiles Per Side
-- Target Grid Dimensions
+- `Target Inscribed Radius`
+- `Target Polygon Sides`
+- `Target Tiles Per Side`
+- `Target Grid Dimensions`
 
 ### Build Rules
 
@@ -48,3 +48,10 @@ All four parameters end up being calculated using one or two of these depending 
 - `Section Amount` : How many times should these build rules be repeated in a row. Think of it as the height parameter, or how many rows of this pattern has.
 - `Mesh Group ID` : Which index of the Mesh Groups should be used. Defaults to 0 if larger than mesh group array or negative.
 - `Updates Origin Offset Height` : Whether this subsection should add to the relative height of origin to be used for placement of the next subsection within the section indexed
+- `Default Rotation` : The rotation each tile should start at in relation to the placement orientation. This is affected additively by other parameters that affect orientation
+- `Rotation Rule` : Determines what additive orientation modifiers should be applied. `None` means only default rotation and relative placement rotation will be used. `RotatedByYP` means that the tiles will be randomly rotated by 360 divided by `Yaw Possibilities`, especially useful in oriented square or polygonal meshes. `RotateYawRandomly` does exactly that.
+- `Yaw Possibilities` : Amount to divide 360 by, and default to 4. Will only be used if `Rotation Rule` is `RotateByYP`.
+- `Warp Placement` : Whether warping within `Warp Range` would whappen. Warping offsets the placement location of tiles by their respective values. 
+- `Warp Range` : Vector defining the half range of warping. Displacement would occur by both the positive and negative values provided in the relative direction of the placement forward vector (e.g. warp range of <0, 10, 0> in a hexagon would warp the cube further and closer to the center of the shape by 10 world units, but in grids would shift the placement between -10 and 10 world units along the y axis). This value is defaulted to <0, 0, 1> to combat Z-fighting from positioning meshes at the same height.
+- `Warp Concavity Strength` : The value to use for concavity. Will only affect displacement when `WarpPlacement` is set to true and value is nonzero. Value is in worldly units and can be negative. 
+- `Init Offset by Width Scalar` : How much should 
