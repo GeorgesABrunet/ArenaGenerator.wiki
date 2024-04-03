@@ -1,8 +1,8 @@
 # Arena Generator
 
-Once the plugin is installed, you can place the arena generator directly into your level to try it out. By going to Place Actors->All Classes->Base Arena Generator, you can create a generator in level.
+Once the plugin is installed, you can place the arena generator directly into your level to try it out. By going to Place Actors->All Classes->Base Arena Generator, you can create a generator in level. REMEMBER that if either the mesh group array is empty, section list is empty that the arena will not attempt to generate when prompted. It is up to you, the user, to fill out these arrays. Here are defined all the parameters than can be modified for generation in the details panel when interacting with a Base Arena Generator in the Editor.
 
-## Build Rule Targets
+## Generation Rules
 
 These parameters determine Actor-level behavior of the arena generation. 
 - Arena Placement on Actor will determine where the arena should spawn in relation to the character origin. By default this will be the center.
@@ -54,4 +54,9 @@ All four parameters end up being calculated using one or two of these depending 
 - `Warp Placement` : Whether warping within `Warp Range` would whappen. Warping offsets the placement location of tiles by their respective values. 
 - `Warp Range` : Vector defining the half range of warping. Displacement would occur by both the positive and negative values provided in the relative direction of the placement forward vector (e.g. warp range of <0, 10, 0> in a hexagon would warp the cube further and closer to the center of the shape by 10 world units, but in grids would shift the placement between -10 and 10 world units along the y axis). This value is defaulted to <0, 0, 1> to combat Z-fighting from positioning meshes at the same height.
 - `Warp Concavity Strength` : The value to use for concavity. Will only affect displacement when `WarpPlacement` is set to true and value is nonzero. Value is in worldly units and can be negative. 
-- `Init Offset by Width Scalar` : How much should 
+- `Init Offset by Width Scalar` : How much should the subsection be initially offset by scalars of its `Mesh Group ID`'s `mesh dimensions` along the placement direction's right vector. For polygons this means how should it initially be pushed or pulled away from the center of the shape. Affects origin updates, default is 0.
+-` Offset by Width Increment` : How much should each iteration of the subsection defined by `SectionAmount` be offset along the placement direction's right vector for each increment. This is a scalar relative to the associated mesh dimension. Affects origin updates, default is 0. Useful for making roofs, pyramids, stairs, or incremental things.
+- `Init Offset by Height Scalar` : How much should the subsection be initially offset by scalars of its `Mesh Group ID`'s `mesh dimensions` along the arena generator Z-axis. Does not affect origin updates, default is 0.
+- `Offset by Height Increment` : How much should each iteration of the subsection defined by `SectionAmount` be offset along the arena generator's Z-axis for each increment. This is a scalar relative to the associated mesh dimension. Affects origin updates, default is 1. Useful for making roofs, pyramids, stairs, or incremental things.
+
+
