@@ -1,18 +1,21 @@
 # Installing on Windows
 
 ## Installing the precompiled plugin (Blueprint and C++ projects)
-You can check the releases for a precompiled version of the plugin for your engine version.
+I do not intend to release a precompiled version but check the repository's Releases for a precompiled version of the plugin for your engine version.
 
 ### In your project
-You have to extract the plugin in the `Plugins` folder of your project.
+Extract the plugin in the `Plugins` folder of your project. If you do not have a Plugins folder yet, you can create one and add this plugin.
 For instance: `D:\PathToYourProject\Plugins`
 
 ## Installing the sources of the plugin (C++ projects only)
 
 Clone or download the plugin sources into your project's Plugins folder.
-Install Visual Studio with the "C++ for Video Games development" modules.
+You will need to have Visual Studio installed with the "C++ for Video Games development" modules.
 Regenerate your project's .sln (right click on the .uproject and choose Generate Visual Studio project files).
 Open the .sln in Visual Studio and build it.
+
+## Installing the precompiled plugin (Blueprint and C++ projects)
+I do not intend to release a precompiled version but check the repository's Releases for a precompiled version of the plugin for your engine version.
 
 # Installing on MacOS
 
