@@ -1,8 +1,5 @@
 # Installing on Windows
 
-## Installing the precompiled plugin (Blueprint and C++ projects)
-I do not intend to release a precompiled version but check the repository's Releases for a precompiled version of the plugin for your engine version.
-
 ### In your project
 Extract the plugin in the `Plugins` folder of your project. If you do not have a Plugins folder yet, you can create one and add this plugin.
 For instance: `D:\PathToYourProject\Plugins`
